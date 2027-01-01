@@ -9,7 +9,7 @@
 VagabondChallenge = VagabondChallenge or {}
 local VBC = VagabondChallenge
 
-VBC.VERSION = '1.1.0'
+VBC.VERSION = '1.2.0'
 VBC.CHALLENGE_ID = 'c_vbc_vagabond_1'
 VBC.NO_NEGATIVE_RULE = 'vbc_no_negative_jokers'
 
@@ -18,6 +18,10 @@ VBC.BANNED_CARDS = {'c_ectoplasm', 'v_blank', 'v_antimatter'}
 -- Modded equivalents, banned only when the mod that adds them is loaded.
 VBC.OPTIONAL_BANNED_CARDS = {
     'c_mp_ectoplasm_sandbox', -- Multiplayer's Sandbox ruleset Ectoplasm
+}
+-- Boss blinds that can't be beaten when every joker is eternal.
+VBC.BANNED_BLINDS = {
+    'bl_final_leaf', -- Verdant Leaf: cards stay debuffed until a joker is sold
 }
 
 -- Starting jokers. Every copy is eternal and fills a slot, so nothing else fits.
@@ -36,9 +40,9 @@ VBC.LOC = {
     },
 }
 
-local function ban_list(keys)
+local function ban_list(keys, kind)
     local list = {}
-    for _, key in ipairs(keys) do list[#list+1] = {id = key} end
+    for _, key in ipairs(keys) do list[#list+1] = {id = key, type = kind} end
     return list
 end
 
@@ -67,7 +71,7 @@ VBC.challenge = {
         banned_tags = {
             {id = 'tag_negative'},
         },
-        banned_other = {},
+        banned_other = ban_list(VBC.BANNED_BLINDS, 'blind'),
     },
 }
 

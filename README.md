@@ -8,6 +8,7 @@ A Balatro challenge where your starting Jokers are the only Jokers you get for t
   - one **Eternal Vagabond** and **1 Joker slot**, or
   - four **Eternal 8 Balls** and **4 Joker slots**
 - Banned: **Ectoplasm**, **Blank**, **Antimatter** (and Multiplayer's Sandbox Ectoplasm when that mod is loaded)
+- Banned boss blind: **Verdant Leaf** (it needs a Joker sold, and eternal Jokers can't be)
 - **Negative Tag** removed from skips
 - **Negative Jokers become Polychrome.** Any Joker that would get the Negative edition (shop, packs, spectrals, tags, other mods) gets Polychrome instead. Consumables are unaffected.
 
@@ -41,7 +42,7 @@ Vanilla still requires Challenge mode to be unlocked first: win with 5 different
 In a lobby, the host opens **Challenges**, picks *Vagabond*, chooses Jokers, deck and stake, and presses
 Play. The choice is synced to the guest: the Joker mode and deck travel inside the challenge id
 (e.g. `c_vbc_vagabond_1:eight_ball:b_black`), and the stake travels the same way as for any other
-challenge. **Both players need this mod** (v1.1.0 or newer on both sides).
+challenge. **Both players need this mod** (the same version on both sides).
 Multiplayer includes it in its mod-mismatch check. Avoid the *Shared Pockets* lobby modifier, since it
 replaces slot limits with a shared pool and would allow extra Jokers.
 
